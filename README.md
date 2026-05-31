@@ -7,8 +7,6 @@
 | # | Livrable | Localisation |
 |---|----------|-------------|
 | 1 | Code source + spec technique | Ce dépôt Git + [REQUIREMENTS.md](REQUIREMENTS.md) |
-| 2 | Vidéo démo | Script dans [docs/demo_script.md](docs/demo_script.md) |
-| 3 | Présentation | [docs/presentation.md](docs/presentation.md) |
 
 ## Architecture
 
@@ -139,9 +137,6 @@ BenchParallel/
 │   └── gen_data.py            # Générateur de logs (6 types, corrélés)
 ├── data/                      # Fichiers de logs générés (.log)
 ├── bin/                       # Binaires compilés (gitignored)
-└── docs/
-    ├── presentation.md        # Slides de la présentation
-    └── demo_script.md         # Script de la vidéo démo
 ```
 
 ## Métriques de benchmarking
