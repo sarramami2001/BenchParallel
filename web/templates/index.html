@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card">
+  <h2>Configuration de l'Analyse</h2>
+  <form id="bench-form">
+    <label>Fichiers de logs (sélection multiple)
+      <select name="files" multiple required size="6">
+        {% for f in files %}<option value="{{ f }}" selected>{{ f }}</option>{% else %}
+        <option disabled>(aucun fichier .log dans data/)</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label>Nombre de workers
+      <input type="number" name="workers" value="4" min="1" max="64" required>
+    </label>
+    <fieldset>
+      <legend>Modes de pipeline</legend>
+      {% for key, meta in variants.items() %}
+      <label class="chk">
+        <input type="checkbox" name="variants" value="{{ key }}"
+               {% if key != 'seq_pipeline' %}checked{% endif %}>
+        <span>{{ meta.label }} <small>({{ meta.ipc }}) — {{ meta.sync }}</small></span>
+      </label>
+      {% endfor %}
+    </fieldset>
+    <button type="submit">▶ Lancer l'Analyse</button>
+  </form>
+</section>
+
+<section class="card" id="results" hidden>
+  <h2>Résultats de l'Analyse</h2>
+  <div id="status"></div>
+
+  <!-- Summary -->
+  <div id="summary" class="summary-grid"></div>
+
+  <!-- Main results table -->
+  <table id="tbl">
+    <thead><tr>
+      <th>Mode</th><th>IPC</th><th>Patterns</th><th>Workers</th>
+      <th>Fichiers</th><th>Volume (MB)</th><th>Lignes</th><th>Événements</th>
+      <th>Temps (ms)</th><th>Débit (MB/s)</th>
+      <th>Speed-up</th><th>Efficacité</th>
+    </tr></thead>
+    <tbody></tbody>
+  </table>
+
+  <!-- Severity breakdown -->
+  <div class="grid-2">
+    <div>
+      <h3>Répartition par Sévérité</h3>
+      <canvas id="chart-severity" height="200"></canvas>
+    </div>
+    <div>
+      <h3>Anomalies Détectées</h3>
+      <canvas id="chart-anomalies" height="200"></canvas>
+    </div>
+  </div>
+
+  <!-- Performance charts -->
+  <div class="grid-3">
+    <div>
+      <h3>Temps d'exécution</h3>
+      <canvas id="chart-time" height="180"></canvas>
+    </div>
+    <div>
+      <h3>Speed-up</h3>
+      <canvas id="chart-speedup" height="180"></canvas>
+    </div>
+    <div>
+      <h3>Débit (MB/s)</h3>
+      <canvas id="chart-throughput" height="180"></canvas>
+    </div>
+  </div>
+
+  <!-- Top errors and services -->
+  <div class="grid-2">
+    <div>
+      <h3>Top 10 Erreurs</h3>
+      <table id="tbl-errors">
+        <thead><tr><th>Message</th><th>Count</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <div>
+      <h3>Top 10 Services Impactés</h3>
+      <table id="tbl-services">
+        <thead><tr><th>Service</th><th>Erreurs</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Hourly distribution -->
+  <div>
+    <h3>Distribution Temporelle (24h)</h3>
+    <canvas id="chart-hourly" height="150"></canvas>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/app.js"></script>
+{% endblock %}

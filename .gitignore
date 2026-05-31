@@ -1,0 +1,12 @@
+bin/
+__pycache__/
+*.pyc
+*.o
+*.obj
+.venv/
+venv/
+data/*.log
+data/*.csv
+!data/sample.txt
+.vscode/
+.idea/
