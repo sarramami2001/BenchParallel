@@ -151,5 +151,5 @@ BenchParallel/
 ## Documentation
 
 - **[REQUIREMENTS.md](REQUIREMENTS.md)** — Spécification technique complète
-- **[docs/presentation.md](docs/presentation.md)** — Slides de présentation (15 slides)
-- **[docs/demo_script.md](docs/demo_script.md)** — Script pour enregistrer la vidéo démo
+- vidéo démo
+- présentation
